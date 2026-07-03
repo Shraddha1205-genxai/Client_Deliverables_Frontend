@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports Dashboard - Client Deliverable Tracking Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1',   /* Indigo */
+                        success: '#22C55E',   /* Green */
+                        warning: '#F59E0B',   /* Amber */
+                        danger: '#EF4444',    /* Red */
+                        appBg: '#F8FAFC',     /* Background */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-appBg font-sans text-slate-800 antialiased h-screen flex overflow-hidden">
+
+    <!-- 1. LEFT SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between h-full z-10 shadow-sm">
+        <div>
+            <!-- Logo / Brand Header -->
+            <div class="h-16 flex items-center px-6 border-b border-slate-100 gap-2.5">
+                <div class="bg-primary text-white p-1.5 rounded-lg shadow-sm shadow-indigo-200">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-slate-900 tracking-tight text-base">DeliverTrack</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-400"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                    <i data-lucide="users" class="w-4 h-4 text-slate-400"></i> Clients
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                    <i data-lucide="folder-kanban" class="w-4 h-4 text-slate-400"></i> Projects
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                    <i data-lucide="check-square" class="w-4 h-4 text-slate-400"></i> Deliverables
+                </a>
+                <!-- Active State: Reports -->
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm bg-indigo-50/70 text-primary transition-all">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-primary"></i> Reports Engine
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                    <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i> Calendar
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 space-y-1">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i> Settings
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- 2. TOP HEADER -->
+        <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between z-10 shrink-0">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm font-medium text-slate-400">
+                <span>Portal</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-slate-800 font-semibold">Reports & Analytics</span>
+            </div>
+
+            <!-- Profile Badge -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-slate-200 rounded-full overflow-hidden border border-slate-200">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
+                </div>
+                <p class="text-xs font-semibold text-slate-800">Sarah Jenkins</p>
+            </div>
+        </header>
+
+        <!-- 3. MAIN CONTENT CANVAS -->
+        <main class="flex-1 overflow-y-auto p-8 space-y-6">
+            
+            <!-- Page Header Header Banner & EXPORT ACTIONS -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Performance Reports Engine</h1>
+                    <p class="text-sm text-slate-500">Audit organizational throughput, client health metrics, and workflow bottlenecks.</p>
+                </div>
+                
+                <!-- Export PDF/Excel Action Console -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div class="bg-white border border-slate-200 rounded-lg p-1 flex gap-1 shadow-sm">
+                        <button class="hover:bg-slate-50 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded flex items-center gap-1.5 transition-all">
+                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i> Export Excel
+                        </button>
+                        <div class="w-px bg-slate-200 my-1"></div>
+                        <button class="hover:bg-slate-50 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded flex items-center gap-1.5 transition-all">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-500"></i> Export PDF
+                        </button>
+                    </div>
+                    <button class="bg-primary hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm shadow-indigo-100 flex items-center gap-1.5 transition-all">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- High-Level Metric Card Strip Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Active Deliverables</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-900">142</span>
+                        <span class="text-xs text-success font-medium flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3 h-3"></i> +12%</span>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Client Completion Rate</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-900">94.2%</span>
+                        <span class="text-xs text-success font-medium flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3 h-3"></i> +0.8%</span>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Delayed Deliverables</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-2xl font-bold text-danger">8</span>
+                        <span class="text-xs text-slate-400 font-medium">Across 3 clients</span>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Avg Revision Cycles</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-900">1.4</span>
+                        <span class="text-xs text-emerald-600 font-medium">Optimal Target</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CORE MATRIX SECTIONS SPLIT GRID -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+                
+                <!-- LEFT COLUMN SUB-GRID (2/3 Width Space) -->
+                <div class="xl:col-span-2 space-y-6">
+                    
+                    <!-- A. DELAYED DELIVERABLES REPORT MODULE -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-200 bg-white flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="alert-octagon" class="w-4 h-4 text-danger"></i>
+                                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Delayed Deliverables Risk Registry</h2>
+                            </div>
+                            <span class="bg-rose-50 border border-rose-100 text-danger text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">Action Required</span>
+                        </div>
+
+                        <!-- Data Listing Table Grid -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 font-bold uppercase tracking-wider">
+                                        <th class="p-4">Deliverable ID & Name</th>
+                                        <th class="p-4">Associated Client</th>
+                                        <th class="p-4">Project Scope</th>
+                                        <th class="p-4">Days Overdue</th>
+                                        <th class="p-4 text-right">Assignee</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                    <!-- Row 1 -->
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="p-4">
+                                            <p class="font-bold text-slate-900 hover:text-primary cursor-pointer">DEL-8042 API Auth Layer Maps</p>
+                                            <span class="text-[10px] text-slate-400 font-mono">CRITICAL PRIORITY</span>
+                                        </td>
+                                        <td class="p-4 text-slate-600">Acme Corporation</td>
+                                        <td class="p-4 text-slate-500">SaaS Infra Migration</td>
+                                        <td class="p-4"><span class="text-danger font-bold">5 Days Past</span></td>
+                                        <td class="p-4 text-right font-semibold text-slate-900">Marcus Vance</td>
+                                    </tr>
+                                    <!-- Row 2 -->
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="p-4">
+                                            <p class="font-bold text-slate-900 hover:text-primary cursor-pointer">DEL-7193 Database Schema Export</p>
+                                            <span class="text-[10px] text-slate-400 font-mono">HIGH PRIORITY</span>
+                                        </td>
+                                        <td class="p-4 text-slate-600">Nexus Labs LLC</td>
+                                        <td class="p-4 text-slate-500">SaaS Infra Migration</td>
+                                        <td class="p-4"><span class="text-danger font-bold">3 Days Past</span></td>
+                                        <td class="p-4 text-right font-semibold text-slate-900">Marcus Vance</td>
+                                    </tr>
+                                    <!-- Row 3 -->
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="p-4">
+                                            <p class="font-bold text-slate-900 hover:text-primary cursor-pointer">DEL-9021 Wireframe Interactive Prototype</p>
+                                            <span class="text-[10px] text-slate-400 font-mono">MEDIUM PRIORITY</span>
+                                        </td>
+                                        <td class="p-4 text-slate-600">Vanguard Tech</td>
+                                        <td class="p-4 text-slate-500">UI/UX Component Library</td>
+                                        <td class="p-4"><span class="text-warning font-semibold">1 Day Past</span></td>
+                                        <td class="p-4 text-right font-semibold text-slate-900">Elena Rostova</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- B. PROJECT-WISE REPORT MODULE -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-200 bg-white">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="folder-kanban" class="w-4 h-4 text-primary"></i>
+                                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Project-wise Velocity Report</h2>
+                            </div>
+                        </div>
+
+                        <!-- Project Data Units Grid -->
+                        <div class="p-6 space-y-5">
+                            <!-- Project Unit Row 1 -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-end text-xs">
+                                    <div>
+                                        <h4 class="font-bold text-slate-900">SaaS Infrastructure Migration</h4>
+                                        <p class="text-[11px] text-slate-400">Client: Acme Corporation & Nexus Labs LLC</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="font-bold text-slate-900">24 / 28 Deliverables</span>
+                                        <span class="text-[11px] text-slate-400 block">85.7% Track Volume</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 85.7%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Project Unit Row 2 -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-end text-xs">
+                                    <div>
+                                        <h4 class="font-bold text-slate-900">UI/UX Component Library</h4>
+                                        <p class="text-[11px] text-slate-400">Client: Vanguard Tech</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="font-bold text-slate-900">42 / 44 Deliverables</span>
+                                        <span class="text-[11px] text-slate-400 block">95.4% Track Volume</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-success rounded-full" style="width: 95.4%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Project Unit Row 3 -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-end text-xs">
+                                    <div>
+                                        <h4 class="font-bold text-slate-900">Brand Strategy Framework</h4>
+                                        <p class="text-[11px] text-slate-400">Client: Acme Corporation</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="font-bold text-slate-900">12 / 20 Deliverables</span>
+                                        <span class="text-[11px] text-slate-400 block">60.0% Track Volume</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-warning rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN SUB-GRID (1/3 Width Space) -->
+                <div class="space-y-6">
+                    
+                    <!-- C. CLIENT-WISE REPORT MODULE -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i data-lucide="users" class="w-4 h-4 text-primary"></i>
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Client Health Distribution</h2>
+                        </div>
+
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Overview of active deliverables map distribution categorized by corporate client profiles.
+                        </p>
+
+                        <!-- Client Status Rows Container -->
+                        <div class="space-y-3.5 pt-1">
+                            <!-- Client Card 1 -->
+                            <div class="border border-slate-100 p-3 bg-slate-50/50 rounded-lg flex items-center justify-between text-xs">
+                                <div class="space-y-0.5">
+                                    <h4 class="font-bold text-slate-900">Acme Corporation</h4>
+                                    <p class="text-[10px] text-slate-400">3 Active Projects</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-slate-800">54 Tasks</span>
+                                    <span class="text-[10px] text-danger font-semibold block">2 Delayed</span>
+                                </div>
+                            </div>
+
+                            <!-- Client Card 2 -->
+                            <div class="border border-slate-100 p-3 bg-slate-50/50 rounded-lg flex items-center justify-between text-xs">
+                                <div class="space-y-0.5">
+                                    <h4 class="font-bold text-slate-900">Nexus Labs LLC</h4>
+                                    <p class="text-[10px] text-slate-400">1 Active Project</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-slate-800">32 Tasks</span>
+                                    <span class="text-[10px] text-danger font-semibold block">1 Delayed</span>
+                                </div>
+                            </div>
+
+                            <!-- Client Card 3 -->
+                            <div class="border border-slate-100 p-3 bg-slate-50/50 rounded-lg flex items-center justify-between text-xs">
+                                <div class="space-y-0.5">
+                                    <h4 class="font-bold text-slate-900">Vanguard Tech</h4>
+                                    <p class="text-[10px] text-slate-400">2 Active Projects</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-slate-800">56 Tasks</span>
+                                    <span class="text-[10px] text-success font-semibold block">All Clear</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter / Configuration Control Module -->
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-xl p-5 shadow-sm space-y-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-indigo-300 uppercase tracking-wider block">Scope Configuration</span>
+                            <h3 class="text-xs font-bold text-white mt-0.5">Report Filter Constraints</h3>
+                        </div>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-indigo-200 uppercase tracking-wider">Date Parameters</label>
+                                <select class="w-full bg-white/10 border border-white/10 text-white text-xs rounded-md px-2.5 py-1.5 focus:outline-none cursor-pointer">
+                                    <option class="text-slate-900">Current Quarter (Q2 2026)</option>
+                                    <option class="text-slate-900">Previous Quarter</option>
+                                    <option class="text-slate-900">Full Fiscal Year</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-indigo-200 uppercase tracking-wider">Audit Focus Owner</label>
+                                <select class="w-full bg-white/10 border border-white/10 text-white text-xs rounded-md px-2.5 py-1.5 focus:outline-none cursor-pointer">
+                                    <option class="text-slate-900">All Project Managers</option>
+                                    <option class="text-slate-900">Sarah Jenkins</option>
+                                    <option class="text-slate-900">Marcus Vance</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Initialize Vector Graphic Icon Engine -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
